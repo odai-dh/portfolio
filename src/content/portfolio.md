@@ -13,12 +13,13 @@ socials:
 # The chat assistant's facts, /llms.txt and the search data (JSON-LD) are all built from this
 # file by src/lib/facts.ts. Change a fact here and every one of them follows.
 location: "Stockholm, Sweden"
-status: "Full Stack Developer at Art25 Defense AB, building two products of his own, and open to new full-time opportunities."
+status: "Full Stack Developer at Art25 Defense AB and Digital Lead at NIARR, open to new full-time opportunities."
 availability: "Open to full-time roles (remote, hybrid or on-site)."
 summary: "Odai is a Full Stack Developer who has shipped real products for venture-backed startups and teams. He works across the stack, strongest in React, Next.js, TypeScript and Tailwind CSS, with backend experience in Node.js, Express, MongoDB and SQL. He also builds iOS apps in SwiftUI and has shipped AI-powered features using Groq, Google Gemini and Hugging Face APIs."
 currently:
   - "Full Stack Developer at Art25 Defense AB (AI governance and GRC platform)"
-  - "Building two products of his own: an AI beauty recommendation app and a React Native e-commerce app"
+  - "Digital Lead & Web Developer at NIARR, the Nordic Institute for AI Risk and Resilience: runs everything digital and plans what the institute builds next"
+  - "Building a React Native e-commerce app with a co-founder"
   - "Most interested in product-focused teams shipping real features for real users"
 
 skills:
@@ -74,23 +75,31 @@ experience:
       - "Leading UI development for configurable forms and contributing UI work across several core platform modules."
       - "Fixing and shipping tested issues in a review-based workflow with the core team (feature → develop → test → production)."
       - "Setting up agentic development on the codebase: AI agents that organize how AI works in the repo, and the security around that setup."
-      - "Designed the logo and building the website for [NIARR](https://niarr.eu) (Nordic Institute for AI Risk and Resilience), the NGO founded by Art25."
+
+  - company: "NIARR"
+    title: "Digital Lead & Web Developer"
+    date: "Oct 2026 – Present"
+    link: "https://niarr.eu"
+    duties:
+      - "Built the website of the Nordic Institute for AI Risk and Resilience, the non-profit founded by Art25: a scroll-driven WebGL particle story, built to WCAG 2.1 AA with no tracking."
+      - "In charge of the institute's digital workspace: email, accounts and logins for volunteers and board members, and digital policy questions such as GDPR."
+      - "Planning the next digital projects for the institute as it grows."
 
   - company: "FEDECRAIL"
     title: "Volunteer Full Stack Developer & Digital Lead"
-    date: "Jun 2026 – Present"
+    date: "Jun 2026 – Nov 2026"
     link: "https://www.fedecrail.org/"
     duties:
-      - "Leading the website redesign and modernization for the European Federation of Museum & Tourist Railways."
-      - "Running UX research for a user base that is predominantly 55+, and designing around their needs."
+      - "Led the website redesign and modernization for the European Federation of Museum & Tourist Railways."
+      - "Ran UX research for a user base that is predominantly 55+, and designed around their needs."
 
   - company: "AI Beauty Recommendation App"
     title: "Founding Engineer"
-    date: "2026 – Present"
+    date: "2026"
     ownProduct: true
     duties:
-      - "Building an AI-powered app that helps shoppers find the right beauty products on in-store retail kiosks."
-      - "Owning the product end to end, from interface and AI flows to backend."
+      - "Built an AI-powered app concept that helps shoppers find the right beauty products on in-store retail kiosks."
+      - "Owned the product end to end, from interface and AI flows to backend."
 
   - company: "E-commerce App (React Native)"
     title: "Mobile Developer"
@@ -541,10 +550,10 @@ projects:
       - Deployed via **GitHub Pages**
 ---
 
-Hey, I’m Odai, a Full Stack Developer with hands-on experience building real products for startups and teams.
+Hey, I’m Odai a Full Stack Developer with hands-on experience building real products for startups and teams.
 
-I’ve worked across the stack and across very different users: an AI governance platform at **Art25**, where I also built the website for the **NIARR** institute, a multi-client analytics dashboard platform at **Aeoflo**, a sports-tech platform at **Sportly**, a website redesign for European heritage railways at **FEDECRAIL**, and projects like **Vidare**, a 3D concept app built around Swedish travel law, plus **iOS apps** and **AI-powered multiplayer games**. The range is the point: designing for FEDECRAIL's mostly 55+ audience is a different problem from building a GRC platform or analytics dashboards, and I enjoy all of it.
+I’ve worked across the stack and across very different users: an AI governance platform at **Art25**, the website and digital workspace of the **NIARR** institute, a multi-client analytics dashboard platform at **Aeoflo**, a sports-tech platform at **Sportly**, a website redesign for European heritage railways at **FEDECRAIL**, and projects like **Vidare**, a 3D concept app built around Swedish travel law, plus **iOS apps** and **AI-powered multiplayer games**. The range is the point: designing for FEDECRAIL's mostly 55+ audience is a different problem from building a GRC platform or analytics dashboards, and I enjoy all of it.
 
-Right now I’m building at **Art25** and on two products of my own, while looking for my next full-time role. I love solving problems that mix creativity and logic, and when I’m not coding, you’ll probably find me [cooking](/cooking) 🍋.
+Right now I’m focused on **Art25** and **NIARR**, where I run everything digital and am planning what the institute builds next, while looking for my next full-time role. I love solving problems that mix creativity and logic, and when I’m not coding, you’ll probably find me [cooking](/cooking) 🍋.
 
 If you’re working on something interesting, I’d love to hear about it.

@@ -27,29 +27,39 @@
         "Utvecklar funktioner för en samlad plattform för AI-styrning och GRC i Next.js, React och TypeScript på Supabase (Postgres, Auth, Realtime, row-level security), driftsatt på Vercel.",
         "Leder UI-utvecklingen av konfigurerbara formulär och bidrar med UI-arbete i flera av plattformens kärnmoduler.",
         "Åtgärdar och levererar testade ärenden i ett granskningsbaserat arbetsflöde med kärnteamet (feature → develop → test → produktion).",
-        "Sätter upp agentisk utveckling i kodbasen: AI-agenter som organiserar hur AI arbetar i repot, och säkerheten kring den uppsättningen.",
-        "Designade logotypen och bygger webbplatsen för NIARR (niarr.eu), den ideella organisation som Art25 har grundat."
+        "Sätter upp agentisk utveckling i kodbasen: AI-agenter som organiserar hur AI arbetar i repot, och säkerheten kring den uppsättningen."
       ],
       "tech": "Next.js · React · TypeScript · Tailwind CSS · shadcn/ui · Recharts · Supabase · Vercel"
     },
     {
+      "role": "Digital ansvarig och webbutvecklare",
+      "org": "NIARR",
+      "date": "okt 2026 – nu",
+      "meta": "Nordic Institute for AI Risk and Resilience · Ideell organisation grundad av Art25",
+      "bullets": [
+        "Byggde institutets webbplats (se Projekt): WCAG 2.1 AA utan axe-fel, strikt CSP, ingen analys och inga kakor.",
+        "Ansvarar för institutets digitala arbetsmiljö: e-post, konton och inloggningar för volontärer och styrelseledamöter, samt digitala policyfrågor som GDPR.",
+        "Planerar institutets nästa digitala projekt i takt med att det växer."
+      ]
+    },
+    {
       "role": "Fullstackutvecklare och digital ansvarig (ideellt)",
       "org": "FEDECRAIL",
-      "date": "jun 2026 – nu",
+      "date": "jun 2026 – nov 2026",
       "meta": "Distans · Europeiska federationen för musei- och turistjärnvägar",
       "bullets": [
-        "Leder omgörningen och moderniseringen av webbplatsen för en federation av museijärnvägar i hela Europa, och bygger den nya sajten från grunden.",
-        "Gör UX-research med en användargrupp som till stor del är 55+ och omsätter resultaten i designbeslut med tillgänglighet först."
+        "Ledde omgörningen och moderniseringen av webbplatsen för en federation av museijärnvägar i hela Europa.",
+        "Gjorde UX-research med en användargrupp som mest är 55+ och omsatte resultaten i tillgänglig design."
       ]
     },
     {
       "role": "Founding Engineer",
       "org": "AI-app för skönhetsrekommendationer",
       "site": "AI Beauty Recommendation App",
-      "date": "2026 – nu",
+      "date": "2026",
       "meta": "Stockholm",
       "bullets": [
-        "Bygger en AI-driven app för skönhetsrekommendationer till kiosker i butik, fullstack från idé till produkt."
+        "Byggde ett AI-drivet appkoncept för skönhetsrekommendationer till kiosker i butik, med ansvar för hela produkten från gränssnitt och AI-flöden till backend."
       ]
     },
     {
@@ -115,8 +125,7 @@
       "link": "https://niarr.eu",
       "date": "okt 2026",
       "bullets": [
-        "Webbplats för Nordic Institute for AI Risk and Resilience: en scrollstyrd berättelse där cirka 18 000 WebGL-partiklar formar en hjärna, ett nätverk av risker och en karta över Norden. Cirka 7 000 rader TypeScript, GLSL och CSS.",
-        "Byggd enligt en institutions krav: strikt Content Security Policy, ingen analys och inga kakor, WCAG 2.1 AA utan axe-fel, samt fallback för reducerad rörelse och för webbläsare utan JavaScript."
+        "Webbplats för Nordic Institute for AI Risk and Resilience: en scrollstyrd berättelse där cirka 18 000 WebGL-partiklar formar en hjärna, ett nätverk av risker och en karta över Norden. Cirka 7 000 rader TypeScript, GLSL och CSS, med fallback för reducerad rörelse och för webbläsare utan JavaScript."
       ],
       "tech": "Next.js · TypeScript · three.js · GLSL · Tailwind CSS · Zod · Resend"
     },
@@ -145,7 +154,7 @@
       "sub": "Native iOS-app",
       "date": "2026",
       "bullets": [
-        "Visualiserar ett helt liv som ett rutnät med upp till 29 000+ punkter, med lazy rendering, MVVM-arkitektur och lokal lagring."
+        "Visualiserar ett liv som ett rutnät med upp till 29 000+ punkter, med lazy rendering, MVVM och lokal lagring."
       ],
       "tech": "Swift · SwiftUI"
     }
@@ -157,7 +166,7 @@
       "date": "2024 – mar 2026",
       "meta": "Stockholm · Tvåårig YH-utbildning (400 YH-poäng), examen mars 2026",
       "bullets": [
-        "Läste React, Next.js, TypeScript, Node.js/Express och MongoDB, agilt teamarbete (Scrum, Kanban), UX/UI i Figma och automatiserade tester."
+        "React, Next.js, TypeScript, Node.js/Express och MongoDB, agilt arbete (Scrum, Kanban), UX/UI i Figma och tester."
       ]
     },
     {

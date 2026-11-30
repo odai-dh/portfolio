@@ -27,28 +27,38 @@
         "Develop features for a unified AI governance and GRC platform in Next.js, React and TypeScript on Supabase (Postgres, Auth, Realtime, row-level security), deployed on Vercel.",
         "Lead UI development for configurable forms and contribute UI work across several core platform modules.",
         "Fix and ship tested issues in a review-based workflow with the core team (feature → develop → test → production).",
-        "Set up agentic development on the codebase: AI agents that organize how AI works in the repo, and the security around that setup.",
-        "Designed the logo and build the website for NIARR (niarr.eu), the NGO founded by Art25."
+        "Set up agentic development on the codebase: AI agents that organize how AI works in the repo, and the security around that setup."
       ],
       "tech": "Next.js · React · TypeScript · Tailwind CSS · shadcn/ui · Recharts · Supabase · Vercel"
     },
     {
+      "role": "Digital Lead & Web Developer",
+      "org": "NIARR",
+      "date": "Oct 2026 – Present",
+      "meta": "Nordic Institute for AI Risk and Resilience · Non-profit founded by Art25",
+      "bullets": [
+        "Built the institute's website (see Projects) to WCAG 2.1 AA with zero axe violations, a strict Content Security Policy and no analytics or cookies.",
+        "In charge of the institute's digital workspace: email, accounts and logins for volunteers and board members, and digital policy questions such as GDPR.",
+        "Plan the next digital projects for the institute as it grows."
+      ]
+    },
+    {
       "role": "Volunteer Full Stack Developer & Digital Lead",
       "org": "FEDECRAIL",
-      "date": "Jun 2026 – Present",
+      "date": "Jun 2026 – Nov 2026",
       "meta": "Remote · European Federation of Museum & Tourist Railways",
       "bullets": [
-        "Lead the website redesign and modernization for a federation of heritage railways across Europe, building the new site end to end.",
-        "Run UX research with a user base that is mostly 55+ and turn the findings into accessibility-first design decisions."
+        "Led the website redesign and modernization for a federation of heritage railways across Europe.",
+        "Ran UX research with a user base that is mostly 55+ and turned the findings into accessibility-first design decisions."
       ]
     },
     {
       "role": "Founding Engineer",
       "org": "AI Beauty Recommendation App",
-      "date": "2026 – Present",
+      "date": "2026",
       "meta": "Stockholm",
       "bullets": [
-        "Build an AI-powered beauty recommendation app for in-store retail kiosks, full stack from concept to product."
+        "Built an AI-powered beauty recommendation app concept for in-store retail kiosks, owning it end to end from interface and AI flows to backend."
       ]
     },
     {
@@ -113,8 +123,7 @@
       "link": "https://niarr.eu",
       "date": "Oct 2026",
       "bullets": [
-        "Website of the Nordic Institute for AI Risk and Resilience: a scroll-driven story told by about 18,000 WebGL particles that form a brain, a network of risks and a map of the Nordics. About 7,000 lines of TypeScript, GLSL and CSS.",
-        "Built to an institution's standards: strict Content Security Policy, no analytics or cookies, WCAG 2.1 AA with zero axe violations, and reduced-motion and no-JavaScript fallbacks."
+        "Website of the Nordic Institute for AI Risk and Resilience: a scroll-driven story told by about 18,000 WebGL particles that form a brain, a network of risks and a map of the Nordics. About 7,000 lines of TypeScript, GLSL and CSS, with reduced-motion and no-JavaScript fallbacks."
       ],
       "tech": "Next.js · TypeScript · three.js · GLSL · Tailwind CSS · Zod · Resend"
     },
