@@ -10,11 +10,12 @@ describe('parseDateRange', () => {
     ['2018 – 2019', { start: '2018', end: '2019' }],
     ['2026 – Present', { start: '2026' }],
     ['May 2025 - Sep 2025', { start: '2025-05', end: '2025-09' }],
+    ['2026', { start: '2026', end: '2026' }],
   ])('reads %s', (input, expected) => {
     expect(parseDateRange(input)).toEqual(expected);
   });
 
-  it.each(['soon', 'Smarch 2025 – Present', '2025', 'Present – 2026'])('rejects %s', (input) => {
+  it.each(['soon', 'Smarch 2025 – Present', 'Present', 'Present – 2026'])('rejects %s', (input) => {
     expect(parseDateRange(input)).toBeNull();
   });
 });

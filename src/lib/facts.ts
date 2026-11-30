@@ -39,9 +39,16 @@ function parseDate(text: string): string | undefined | null {
   return month === -1 ? null : `${match[2]}-${String(month + 1).padStart(2, '0')}`;
 }
 
-/** Turns an experience date such as "Sep 2025 – Mar 2026" into ISO dates, or null if it can't. */
+/**
+ * Turns an experience date such as "Sep 2025 – Mar 2026" into ISO dates, or null if it can't.
+ * A single date ("2026", "Mar 2026") means it started and ended then.
+ */
 export function parseDateRange(range: string): { start: string; end?: string } | null {
   const parts = range.split(/\s+[–-]\s+/);
+  if (parts.length === 1) {
+    const only = parseDate(parts[0]);
+    return only ? { start: only, end: only } : null;
+  }
   if (parts.length !== 2) return null;
   const start = parseDate(parts[0]);
   const end = parseDate(parts[1]);
