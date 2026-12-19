@@ -221,6 +221,12 @@ test.describe('without JavaScript', () => {
     const opacity = await page.locator('#projects > div').first().evaluate((el) => getComputedStyle(el).opacity);
     expect(opacity).toBe('1');
   });
+
+  test('project pages include their write-up', async ({ page }) => {
+    await page.goto('/projects/niarr');
+    await expect(page.getByRole('heading', { level: 2, name: 'Overview' })).toBeVisible();
+    await expect(page.locator('article a[href^="/notes/"]').first()).toBeVisible();
+  });
 });
 
 for (const theme of ['dark', 'light'] as const) {
