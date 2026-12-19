@@ -15,7 +15,8 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
 
   const url = `https://www.odaidh.dev/notes/${note.slug}`;
   return {
-    title: `${note.title} | Odai Dahi`,
+    // No "| Odai Dahi" suffix: it pushed most titles past the ~60 characters search results show
+    title: note.title,
     description: note.summary,
     alternates: { canonical: url },
     openGraph: { type: 'article', url, title: note.title, description: note.summary, publishedTime: note.date },
@@ -52,6 +53,7 @@ export default async function NotePage({ params }: { params: Promise<{ slug: str
     headline: note.title,
     description: note.summary,
     datePublished: note.date,
+    image: `https://www.odaidh.dev/notes/${note.slug}/opengraph-image`,
     keywords: note.tags.join(', '),
     author: { '@type': 'Person', name: 'Odai Dahi', url: 'https://www.odaidh.dev' },
     mainEntityOfPage: `https://www.odaidh.dev/notes/${note.slug}`,
