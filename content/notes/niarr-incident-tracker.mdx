@@ -1,0 +1,55 @@
+---
+title: "I skipped the backend and gave three AI tasks a spreadsheet"
+slug: "niarr-incident-tracker"
+date: "2026-12-19"
+summary: "NIARR's incident tracker grows every day without a database or an admin panel. Three scheduled AI tasks find the incidents, check them and follow up on what they weren't sure about."
+tags: ["AI", "Automation", "Next.js"]
+draft: false
+---
+
+[NIARR](https://niarr.eu), an AI risk institute in Stockholm, has a page that [tracks cyber incidents](https://niarr.eu/insights/incidents/) around the world. Every entry has a date, a short summary and links to its sources. On 19 December it listed 774 incidents.
+
+Not long ago, a page like this meant months of work: a database, an admin panel with logins, API keys for news sources, scripts to collect and clean the data, and someone to keep it all running. I built it with a Google Sheet, a basic AI subscription and three tasks that run in the cloud every day.
+
+## The sheet is the database
+
+Each incident is a row, with dropdowns for fields like category and a tick box called "Publish". A second tab holds one formula that copies only the ticked rows, and that tab is all the website can see.
+
+The site reads it on the server, at most about once an hour. It checks every row and skips any with a broken date or no source. If Google doesn't answer, visitors keep seeing the last good copy.
+
+## Three tasks, three jobs
+
+The page went live on 23 November, and I set up the first task the same afternoon. The other two followed within a week.
+
+1. **06:35, find.** Searches the web for new incidents, opens the sources and adds rows. It is not allowed to publish anything.
+2. **12:35, check.** Opens every source again, compares it with the row, fixes mistakes and ticks "Publish" if the row holds up. If not, it writes down why.
+3. **18:35, follow up.** Works through a list of open concerns: stories still developing, numbers nobody has confirmed, claims with only one source.
+
+The second look does a lot of the work. Of the 622 rows the check approved, 497 needed a fix first: a better source, wording too close to the article, or a claim stated more firmly than the source did.
+
+## Teaching it to say "I'm not sure"
+
+The list of concerns has 619 entries so far. 260 are resolved, 43 were closed without an answer, and 316 are still open. Those are doubts I can see, instead of guesses hidden in the text.
+
+Some decisions are never theirs: naming a private person, blaming a country when the evidence is disputed, or anything with legal risk. Those are marked for me, with a recommendation.
+
+The tasks also improve each other. When the check noticed the morning task repeating the same mistakes, it reported the pattern, and I approved stricter instructions. When sources said an attack "appears" to involve AI, I decided that counts as "Suspected", not "Yes", and that became a rule too.
+
+## Why you only see 20 at a time
+
+The sheet had 148 incidents on the first day, all from November, so the page was one endless month. On a tracker the latest entries matter most, so it now opens with the newest 20, and a button adds 20 more.
+
+It also keeps the page smooth. The timeline draws itself as you scroll, and that is much easier with 20 stops than with hundreds.
+
+The full list still comes with the page, so the filters and their counts cover everything, not just the 20 on screen. At 402 incidents, pressing "Show more" was no longer a good way to find anything, so I added a search that works the same way.
+
+## Where this stops working
+
+A sheet has limits. It needs more rows added as it fills up, and the page gets a little heavier with every incident, so one day the search will have to move to a server. Most entries also go live without me reading them first, so the rules and the source links have to be good.
+
+## What I took from it
+
+- Start with the smallest thing that can hold the data. The sheet gave me an editor, dropdowns and a publish button for free.
+- Don't let the one who writes also approve. The separate check fixed four out of five of the rows it approved.
+- Give the AI a place to put its doubts, or it has to choose between guessing and staying silent.
+- The work moves from code to instructions. Each task runs on about 10,000 characters of plain text, and that text needs the same care as code.
