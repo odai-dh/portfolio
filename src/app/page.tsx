@@ -4,6 +4,7 @@ import { HeroMode } from '@/components/HeroMode';
 import { ChatWidget } from '@/components/ChatWidget';
 import { ExperienceSection } from '@/components/ExperienceSection';
 import { ProjectsSection } from '@/components/ProjectsSection';
+import { NotesSection } from '@/components/NotesSection';
 import { Footer } from '@/components/Footer';
 import { SidebarProvider, Sidebar, SidebarInset, SidebarTrigger } from '@/components/ui/sidebar';
 import { MainNav } from '@/components/MainNav';
@@ -54,6 +55,7 @@ export default async function Home() {
               />
               <ExperienceSection experiences={portfolioData.experience} />
               <ProjectsSection projects={portfolioData.projects} />
+              <NotesSection />
 
               <ContactSection
                 socials={portfolioData.socials}
