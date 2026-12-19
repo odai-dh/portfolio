@@ -73,7 +73,7 @@ export function ProjectContentCards({ contentHtml }: { contentHtml: string }) {
           <CardHeader className="bg-secondary/30 pb-3">
             <CardTitle className="text-xl text-primary">{section.title}</CardTitle>
           </CardHeader>
-          <CardContent className="pt-4 prose prose-sm max-w-none text-muted-foreground prose-headings:text-foreground prose-strong:text-primary">
+          <CardContent className="pt-4 prose prose-sm max-w-none text-muted-foreground prose-headings:text-foreground prose-strong:text-primary [&_a]:text-primary [&_a]:underline [&_a]:underline-offset-4 hover:[&_a]:opacity-80">
             <div dangerouslySetInnerHTML={{ __html: section.content }} />
           </CardContent>
         </Card>
