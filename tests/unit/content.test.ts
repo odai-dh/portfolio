@@ -35,6 +35,15 @@ describe('portfolio.md', async () => {
     expect([...newestTwo].sort().reverse()).toEqual(newestTwo);
   });
 
+  it('links only to notes that are published', () => {
+    const published = new Set(getAllNotes().map((note) => note.slug));
+    for (const project of data.projects) {
+      for (const [, slug] of project.contentHtml.matchAll(/href="\/notes\/([^"]+)"/g)) {
+        expect(published.has(slug), `${project.title} links to /notes/${slug}`).toBe(true);
+      }
+    }
+  });
+
   it('has the CV files the hero links to', () => {
     expect(inPublic('OdaiDahi-CV-En.pdf')).toBe(true);
     expect(inPublic('OdaiDahi-CV-Sv.pdf')).toBe(true);

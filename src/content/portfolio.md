@@ -168,7 +168,7 @@ projects:
 
       ### The Particle Story
       The homepage is a sequence of pinned scenes. Each statement cross-fades in as you scroll, and one WebGL particle system carries the story underneath:
-      - A brain, built from a CC BY 4.0 MRI model that a Node script resamples into about 18,000 surface points with fold depth, packed into a small binary file
+      - A brain, built from a CC BY 4.0 MRI model that a Node script resamples into about 18,000 surface points with fold depth, packed into a small binary file. Full write-up: [I couldn't fake a brain with noise, so I used an MRI scan](/notes/niarr-mri-brain)
       - The brain breaks into a network of the six areas AI affects, which light up one by one, each in its own colour
       - The network pulls apart into isolated silos, then comes back together, all connected
       - A dot map of the Nordic countries, generated from Natural Earth data, with arcs reaching out to the world
@@ -184,6 +184,9 @@ projects:
       - The same button at the end of the story leads back the same way
 
       It is still a real link: it works without JavaScript, Cmd-click opens a new tab, and with reduced motion it simply navigates.
+
+      ### The Incident Tracker
+      A page that lists cyber incidents around the world, each with a short summary and links to its sources. There is no database or admin panel behind it: every incident is a row in a Google Sheet, and three scheduled AI tasks find new incidents, check them against their sources and follow up on open questions. Full write-up: [I skipped the backend and gave three AI tasks a spreadsheet](/notes/niarr-incident-tracker).
 
       ### Built for an Institution
       - **Privacy:** a strict Content Security Policy, no analytics, no cookies and no third-party scripts. A Nobel Prize speech is embedded as a click-to-load facade: nothing loads from YouTube until the visitor presses play. The player fades in only once it reports that it's playing, read from its postMessage events, so YouTube's black loading screen never shows.
