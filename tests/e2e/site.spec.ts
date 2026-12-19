@@ -159,6 +159,17 @@ test('a saved light theme applies before the first paint and survives a reload',
   await expect(page.locator('html')).toHaveClass(/light/);
 });
 
+test('the phone menu has a name for screen readers and leads to a section', async ({ page, isMobile }) => {
+  test.skip(!isMobile, 'wider screens show the sidebar instead');
+  await page.goto('/', { waitUntil: 'networkidle' });
+  await page.getByRole('button', { name: 'Toggle Sidebar' }).first().click();
+  const menu = page.getByRole('dialog', { name: 'Menu' });
+  await expect(menu).toBeVisible();
+  await menu.getByRole('link', { name: 'Notes' }).click();
+  await expect(menu).toBeHidden();
+  await expect(page.locator('#notes h2')).toBeInViewport();
+});
+
 test('the experience tabs work with the keyboard', async ({ page }) => {
   await page.goto('/', { waitUntil: 'networkidle' });
   const tabs = page.getByRole('tab');
