@@ -76,6 +76,29 @@ test('the chat\'s outside services work (Groq model, rate limiter)', async ({ pa
   expect(body, 'a false check names the broken service').toMatchObject({ ok: true, checks: { chatModel: true, rateLimit: true } });
 });
 
+// Search engines follow links but don't press buttons, so nothing may depend on "Show More"
+test('every project and note is linked from a page', async ({ page }) => {
+  const sitemap = await (await page.request.get('/sitemap.xml')).text();
+  const listedOn = async (prefix: string, listPage: string) => {
+    const html = await (await page.request.get(listPage)).text();
+    const paths = [...sitemap.matchAll(/<loc>https?:\/\/[^/]+([^<]*)<\/loc>/g)].map((match) => match[1]).filter((path) => path.startsWith(prefix));
+    expect(paths.length).toBeGreaterThan(0);
+    for (const path of paths) expect(html.includes(`href="${path}"`), `${listPage} links to ${path}`).toBe(true);
+  };
+  await listedOn('/projects/', '/');
+  await listedOn('/notes/', '/notes');
+});
+
+test('"Show More" reveals the rest of the projects', async ({ page }) => {
+  await page.goto('/', { waitUntil: 'networkidle' });
+  const cards = page.locator('#projects h3:visible');
+  const shown = await cards.count();
+  await page.getByRole('button', { name: /^Show More/ }).click();
+  await expect.poll(() => cards.count()).toBeGreaterThan(shown);
+  await page.getByRole('button', { name: 'Show Less' }).click();
+  await expect(cards).toHaveCount(shown);
+});
+
 test('llms.txt is generated from the content', async ({ page }) => {
   const body = await (await page.request.get('/llms.txt')).text();
   expect(body).toContain('## Experience');

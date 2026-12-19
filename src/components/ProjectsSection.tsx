@@ -17,7 +17,6 @@ export function ProjectsSection({ projects }: ProjectsSectionProps) {
 
   const featured = projects.slice(0, FEATURED_COUNT);
   const rest = projects.slice(FEATURED_COUNT);
-  const visible = showAll ? rest : rest.slice(0, INITIAL_COUNT);
   const hasMore = rest.length > INITIAL_COUNT;
 
   return (
@@ -35,8 +34,13 @@ export function ProjectsSection({ projects }: ProjectsSectionProps) {
                 ))}
             </div>
             <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
-                {visible.map((project, index) => (
-                <ProjectCard key={index} project={project} />
+                {/* Every card is in the HTML, the extra ones hidden: search engines don't press
+                    "Show More", and this is the only page that links to those projects.
+                    "contents" keeps the wrapper out of the grid layout. */}
+                {rest.map((project, index) => (
+                <div key={project.slug} className={showAll || index < INITIAL_COUNT ? 'contents' : 'hidden'}>
+                    <ProjectCard project={project} />
+                </div>
                 ))}
             </div>
             {hasMore && (
