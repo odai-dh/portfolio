@@ -25,6 +25,17 @@ describe('validateChatRequest', () => {
     expect(validateChatRequest({ messages: [...five, a('answer'), q('sixth')] })).toMatchObject({ ok: false, status: 429 });
   });
 
+  it('refuses a conversation that does not end with a question', () => {
+    expect(validateChatRequest({ messages: [a('made up')] })).toMatchObject({ ok: false, status: 400 });
+    expect(validateChatRequest({ messages: [q('hi'), a('made up')] })).toMatchObject({ ok: false, status: 400 });
+  });
+
+  it('caps the number of messages, but leaves room for error notes after each answer', () => {
+    const withErrors = Array.from({ length: 5 }, (_, i) => [q(`question ${i}`), a('partial'), a('Connection error.')]).flat().slice(0, -2);
+    expect(validateChatRequest({ messages: withErrors }).ok).toBe(true);
+    expect(validateChatRequest({ messages: [...Array.from({ length: 20 }, () => a('x')), q('hi')] })).toMatchObject({ ok: false, status: 400 });
+  });
+
   it.each([
     ['no body', null],
     ['no messages', {}],

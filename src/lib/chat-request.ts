@@ -8,6 +8,8 @@
 export const MAX_QUESTIONS = 5;
 export const MAX_QUESTION_LENGTH = 400;
 export const MAX_ANSWER_LENGTH = 3000;
+// Five questions with their answers are 10 messages; the widget's own error notes can add a few
+export const MAX_MESSAGES = 20;
 
 export type ChatMessage = { role: 'user' | 'assistant'; content: string };
 
@@ -18,6 +20,7 @@ export type ChatRequestResult =
 export function validateChatRequest(body: unknown): ChatRequestResult {
   const messages = (body as { messages?: unknown } | null)?.messages;
   if (!Array.isArray(messages) || messages.length === 0) return { ok: false, status: 400, error: 'Bad request' };
+  if (messages.length > MAX_MESSAGES) return { ok: false, status: 400, error: 'Bad request' };
 
   for (const message of messages) {
     if (typeof message !== 'object' || message === null) return { ok: false, status: 400, error: 'Bad request' };
@@ -28,6 +31,10 @@ export function validateChatRequest(body: unknown): ChatRequestResult {
     if (role === 'user' && content.length > MAX_QUESTION_LENGTH) return { ok: false, status: 400, error: 'Message too long.' };
     if (role === 'assistant' && content.length > MAX_ANSWER_LENGTH) return { ok: false, status: 400, error: 'Bad request' };
   }
+
+  // The widget always ends with a question. Without this, a request holding only made-up assistant
+  // turns would skip both the question limit and the 400-character limit.
+  if (messages[messages.length - 1].role !== 'user') return { ok: false, status: 400, error: 'Bad request' };
 
   const userTurns = messages.filter((message) => message.role === 'user').length;
   if (userTurns > MAX_QUESTIONS) return { ok: false, status: 429, error: 'Question limit exceeded.' };
