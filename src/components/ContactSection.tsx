@@ -2,25 +2,19 @@
 
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useForm } from 'react-hook-form';
-import { z } from 'zod';
+import type { z } from 'zod';
 import { Button } from '@/components/ui/button';
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from '@/components/ui/form';
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
 import { useToast } from '@/hooks/use-toast';
 import { submitContactFormAction } from '@/app/actions';
+import { contactFormSchema } from '@/lib/contact-message';
 import { SectionWrapper } from './SectionWrapper';
 import { FadeIn } from './FadeIn';
 import { CheckCircle2, Send, Mail, Github, Linkedin, FileText, MapPin } from 'lucide-react';
 import type { Socials } from '@/lib/markdown';
 import { useState } from 'react';
-
-const contactFormSchema = z.object({
-  name: z.string().min(2, "Name must be at least 2 characters."),
-  email: z.string().email("Please enter a valid email address."),
-  message: z.string().min(10, "Message must be at least 10 characters."),
-  website: z.string().optional(), // honeypot — hidden from humans
-});
 
 type ContactSectionProps = { socials: Socials; location: string; availability: string };
 
