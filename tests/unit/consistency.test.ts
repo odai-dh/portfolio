@@ -104,7 +104,13 @@ describe('getClientIp', () => {
   const headers = (values: Record<string, string>) => ({ get: (name: string) => values[name] ?? null });
 
   it('prefers the real visitor address from Cloudflare', () => {
-    expect(getClientIp(headers({ 'cf-connecting-ip': '1.1.1.1', 'x-nf-client-connection-ip': '2.2.2.2', 'x-forwarded-for': '3.3.3.3' }))).toBe('1.1.1.1');
+    expect(getClientIp(headers({ 'cf-connecting-ip': '1.1.1.1', 'x-nf-client-connection-ip': '172.64.0.1', 'x-forwarded-for': '3.3.3.3' }))).toBe('1.1.1.1');
+    expect(getClientIp(headers({ 'cf-connecting-ip': '1.1.1.1', 'x-nf-client-connection-ip': '2606:4700::1' }))).toBe('1.1.1.1');
+    expect(getClientIp(headers({ 'cf-connecting-ip': '1.1.1.1', 'x-nf-client-connection-ip': '::ffff:172.64.0.1' }))).toBe('1.1.1.1');
+  });
+
+  it('ignores a made-up Cloudflare header on a connection that did not come from Cloudflare', () => {
+    expect(getClientIp(headers({ 'cf-connecting-ip': '1.1.1.1', 'x-nf-client-connection-ip': '2.2.2.2' }))).toBe('2.2.2.2');
   });
 
   it('falls back to Netlify, then the first forwarded address, then "unknown"', () => {
