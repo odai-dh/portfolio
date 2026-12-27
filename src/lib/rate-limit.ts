@@ -1,3 +1,4 @@
+import { isIP } from 'node:net';
 import { Redis } from '@upstash/redis';
 
 let redis: Redis | null = null;
@@ -27,12 +28,36 @@ type HeaderReader = { get(name: string): string | null };
  * daily cap is the spoof-proof backstop either way.
  */
 export function getClientIp(headers: HeaderReader): string {
-  return (
+  return limitKey(
     headers.get('cf-connecting-ip') ??
     headers.get('x-nf-client-connection-ip') ??
     headers.get('x-forwarded-for')?.split(',')[0]?.trim() ??
     'unknown'
   );
+}
+
+/**
+ * One home or phone gets a whole IPv6 /64 (2^64 addresses), so counting single IPv6 addresses
+ * would give every visitor endless fresh quotas. IPv6 counts per /64 instead, IPv4 per address.
+ * Anything that isn't an address shares one 'unknown' bucket.
+ */
+function limitKey(ip: string): string {
+  const mapped = ip.match(/^::ffff:(\d+\.\d+\.\d+\.\d+)$/i)?.[1];
+  if (mapped && isIP(mapped)) return mapped;
+
+  const version = isIP(ip);
+  if (version === 0) return 'unknown';
+  if (version === 4) return ip;
+
+  const [head, tail] = ip.split('%')[0].split('::');
+  const groups = head ? head.split(':') : [];
+  if (tail !== undefined) {
+    const end = tail ? tail.split(':') : [];
+    // an embedded IPv4 address (::1.2.3.4) takes the place of two groups
+    const endLength = end.length + (tail.includes('.') ? 1 : 0);
+    groups.push(...Array<string>(8 - groups.length - endLength).fill('0'), ...end);
+  }
+  return `${groups.slice(0, 4).map((group) => parseInt(group, 16).toString(16)).join(':')}::/64`;
 }
 
 /**

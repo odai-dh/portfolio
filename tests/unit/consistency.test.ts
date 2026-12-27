@@ -112,4 +112,18 @@ describe('getClientIp', () => {
     expect(getClientIp(headers({ 'x-forwarded-for': '3.3.3.3, 4.4.4.4' }))).toBe('3.3.3.3');
     expect(getClientIp(headers({}))).toBe('unknown');
   });
+
+  it('counts IPv6 per /64 network, however the address is written', () => {
+    const key = (ip: string) => getClientIp(headers({ 'cf-connecting-ip': ip }));
+    expect(key('2001:db8:1:2:3:4:5:6')).toBe('2001:db8:1:2::/64');
+    expect(key('2001:0DB8:0001:0002::ffff')).toBe('2001:db8:1:2::/64');
+    expect(key('2001:db8:1:3::1')).not.toBe(key('2001:db8:1:2::1'));
+    expect(key('2001:db8::1')).toBe('2001:db8:0:0::/64');
+    expect(key('::1')).toBe('0:0:0:0::/64');
+    expect(key('::ffff:1.2.3.4')).toBe('1.2.3.4');
+  });
+
+  it('never uses a header that is not an address as a key', () => {
+    expect(getClientIp(headers({ 'cf-connecting-ip': 'made-up-1' }))).toBe('unknown');
+  });
 });
