@@ -345,10 +345,10 @@ projects:
   - title: "BuzzyJeopardy"
     date: "2026-02-27"
     description: "A real-time multiplayer Jeopardy game for parties and game nights, with AI-generated questions and smart answer judging."
-    tags: ["Next.js", "TypeScript", "Tailwind", "Firebase", "Google Gemini", "shadcn/ui", "Framer Motion", "React"]
+    tags: ["Next.js", "TypeScript", "Tailwind", "Firebase", "Google Gemini", "shadcn/ui", "React"]
     link: ""
     github: "https://github.com/odai-dh/buzzy-jeopardy"
-    image: "/images/projects/buzzyjeopardy.png"
+    image: "/images/projects/buzzyjeopardy.jpg"
     content: |
       ### Overview
       > **Want to play with friends or family?** Clone the repo from GitHub, add your own [Google Gemini API key](https://aistudio.google.com/app/apikey) (it's free), and you're good to go.
@@ -358,6 +358,7 @@ projects:
       Whether it's a party, a classroom, or a team building night, BuzzyJeopardy turns any room into a game show.
 
       ### Features
+      - **Playable Home Page**: The front page is a full board you can try on your own before inviting anyone
       - **Real-Time Multiplayer**: Powered by Firebase — all players see updates instantly with no page refreshes
       - **Buzz-In System**: Players tap a giant BUZZ button to compete for the right to answer first
       - **AI-Generated Games**: Enter any topic and Google Gemini generates a full 5-category game in one API call
@@ -372,13 +373,12 @@ projects:
       - Built with **Next.js 15** and **React** for a fast, modern web experience
       - **Firebase Firestore** handles real-time game state synced across all devices
       - **Google Gemini AI** powers both question generation and intelligent answer validation
-      - Styled with **Tailwind CSS** and **shadcn/ui** for a polished dark-themed UI
-      - **Framer Motion** drives smooth animations throughout the game
+      - Styled with **Tailwind CSS** and **shadcn/ui** to look like a TV quiz show set: a yellow stage, a blue board and a big red buzzer on every phone
       - Written in **TypeScript** for type-safe, maintainable code
 
       ### How It Works
       1. **Create**: Host enters a topic (or builds manually) — AI generates the full game board instantly
-      2. **Invite**: Players join via a 6-digit code or QR code scan on their own phones
+      2. **Invite**: Players join via a six-character code or QR code scan on their own phones
       3. **Play**: Host reveals clues, players race to buzz in and submit their answer
       4. **Judge**: Host marks correct/incorrect, or delegates to the AI judge for tricky answers
       5. **Win**: The player with the most points when the board is cleared takes the crown
