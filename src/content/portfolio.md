@@ -254,6 +254,123 @@ projects:
 
       I built it with Claude Code as a pair programmer, which mostly taught me discipline: specify behaviour precisely, then verify every change in a real browser instead of trusting "the tests pass".
 
+  - title: "Scent Finder"
+    date: "2026-10-07"
+    description: "A tablet kiosk demo for perfume stores. Shoppers photograph a perfume, describe what they like or browse the shelf, and see what is in stock, where it stands and why it fits."
+    tags: ["Next.js", "TypeScript", "React", "Claude API", "Tailwind CSS", "Zod"]
+    link: ""
+    github: "#"
+    image: "/images/projects/scent-finder.jpg"
+    content: |
+      ### Overview
+      Scent Finder is a touch kiosk for a tablet in a perfume store. Every way of searching ends on the same answer: which perfumes are on this store's shelf, where they stand and why they fit.
+
+      It is a working demo with a made-up store: 43 well-known perfumes on the shelf, with approximate scent profiles and prices. The code is private.
+
+      ### Three Ways to Find a Scent
+      - **Show us a perfume:** photograph a bottle or a picture on your phone, or type the name. The kiosk says if it is in stock, sold out or not carried, and shows the closest scents on the shelf
+      - **Tell us what you like:** write it in your own words, such as "like Baccarat Rouge, but cheaper"
+      - **Browse the shelf:** the start screen is the store's own shelf, with every bottle in stock in the order it stands in the store
+
+      ### The AI Never Picks the Product
+      Claude does the language work: it reads the label in a photo, turns what a shopper wrote into structured preferences, and writes the short explanations. The ranking itself is a fixed formula that compares scent character, notes, season and time of day. The same question gives the same ranking, and a store can see why a perfume was suggested.
+
+      If the AI is unavailable, the kiosk falls back to keyword matching and typing a name, so a shopper never reaches a dead end.
+
+      ### Built for a Shop Floor
+      - Large touch targets, and nothing that depends on hovering
+      - A reset after 75 seconds without a touch, with a "Still browsing?" warning first
+      - A floor plan that shows the way to the right shelf
+      - Prices in kronor or approximate euros
+      - Bottles are drawn and coloured by their scent character, so no brand photos are needed
+
+      ### Tech Stack
+      Next.js 16, React 19, TypeScript, Tailwind CSS, Claude API, Zod
+
+  - title: "Skandiva Stockholm"
+    date: "2026-08-27"
+    description: "A one-page website for a furniture workshop in Stocksund that restores Swedish design armchairs, with a quote form where customers send photos of their chair."
+    tags: ["Next.js", "TypeScript", "Tailwind CSS", "React Hook Form", "Zod", "Resend"]
+    link: "https://skandiva-stockholm.vercel.app/"
+    github: "#"
+    image: "/images/projects/skandiva-stockholm.jpg"
+    content: |
+      ### Overview
+      Skandiva restores and reupholsters Scandinavian design classics, such as Bruno Mathsson's Jetson and Yngve Ekström's Lamino. The site is in Swedish and leads to one action: send a few photos of your chair and get a first assessment.
+
+      ### Design
+      The look comes from the workshop instead of a template. The large picture at the top is the woven webbing found under the cushions of these chairs, drawn in code with its red stripes and tacks. The chair models are a plain list with name, designer and maker.
+
+      Earlier jobs are shown with drawn samples of the material used: leather, sheepskin, webbing, chrome or canvas. They are drawings on purpose, so nobody mistakes a stock photo for the workshop's own work. Real before and after photos can replace them one job at a time.
+
+      ### The Quote Form
+      - Up to six photos, by drag and drop or from the phone
+      - The same Zod rules check the form in the browser and on the server
+      - Requests are sent as email through Resend, with the photos attached
+
+      ### Tech Stack
+      Next.js 14, React, TypeScript, Tailwind CSS, React Hook Form, Zod, Resend, Vercel
+
+  - title: "WC26 Final Call"
+    date: "2026-06-30"
+    description: "A bracket predictor for the 2026 World Cup that looks like a printed wall chart. Pick every winner from the groups to the final, then share the result as a link, an image or a PDF."
+    tags: ["Next.js", "TypeScript", "Tailwind CSS", "Framer Motion", "jsPDF", "PWA"]
+    link: "https://wc26-finalcall.netlify.app/"
+    github: "https://github.com/odai-dh/WC26"
+    image: "/images/projects/wc26-final-call.jpg"
+    content: |
+      ### Overview
+      WC26 Final Call lets you predict the whole 2026 World Cup: 48 teams, 12 groups and the knockout rounds down to one champion. There are no accounts and no backend. Your picks are saved in your own browser.
+
+      *Personal project. Not affiliated with or endorsed by FIFA.*
+
+      ### Features
+      - Rank the groups and choose the eight best third-placed teams
+      - Fill the whole bracket in one tap, by seeding or at random, then change what you like
+      - Hover over a team to follow its route through the bracket
+      - Keep several brackets side by side
+      - Share a link that holds the whole prediction, or export an image or a PDF
+      - Install it on a phone and use it offline after the first visit
+
+      ### Design
+      It is drawn as a paper wall chart. Everything printed is in black type, and everything you pick is in blue handwriting. On a desktop screen both halves of the bracket run inwards and meet at the final. On a phone you go round by round.
+
+      ### The Third-Place Problem
+      The bracket stores references, such as "winner of group E", and works out the teams from your picks. When you change a group result, later picks that no longer make sense are cleared.
+
+      The third-placed teams were the hard part. My first version searched for any pairing that followed the rules, but several can be valid, so it sometimes matched the wrong teams. FIFA uses a fixed table with all 495 combinations. I replaced the search with that table, so your picks lead to the official matches.
+
+      ### Tech Stack
+      Next.js 14, React, TypeScript, Tailwind CSS, Framer Motion, jsPDF, Canvas, localStorage, service worker, Netlify
+
+  - title: "SliceLab"
+    date: "2026-06-23"
+    description: "A personal tool that turns a long YouTube video into short vertical clips with word-by-word captions, ready to post on TikTok, Shorts or Reels."
+    tags: ["Next.js", "TypeScript", "SQLite", "FFmpeg", "Groq", "Whisper", "Llama", "Tailwind CSS"]
+    link: ""
+    github: "#"
+    image: "/images/projects/slicelab.jpg"
+    content: |
+      ### Overview
+      Paste a link to a video and SliceLab finds the best moments, cuts them to 9:16 and burns in the captions. I built it for my own videos. It runs on my computer, not as a public service, and the code is private.
+
+      ### How It Works
+      1. **Download:** yt-dlp fetches the video and a small audio track
+      2. **Transcribe:** Whisper on Groq returns the text with a timestamp for every word. Long audio is split up and put back together with corrected times
+      3. **Find moments:** a Llama model suggests highlights as JSON, which is checked with Zod and snapped to whole sentences
+      4. **Render:** FFmpeg cuts each clip at 1080×1920 with animated captions
+      5. **Write the post:** each clip gets a suggested caption, title and description to edit
+
+      Jobs wait in a queue stored in SQLite. If the app restarts in the middle of a job, it picks up where it stopped.
+
+      ### The Editing Desk
+      The interface is built around the timeline. Each clip is a yellow block on the full video, and you drag its edges to trim it. You can keep the whole picture over a blurred background or crop it to fill the frame, then render that one clip again.
+
+      Posting is manual on purpose. A queue shows one clip at a time with its text ready to copy, and a QR code opens the clip on a phone on the same network.
+
+      ### Tech Stack
+      Next.js 16, React 19, TypeScript, Tailwind CSS, SQLite, FFmpeg, yt-dlp, Groq (Whisper and Llama), Zod
+
   - title: "Aeoflo"
     date: "2026-04-21"
     description: "As the sole frontend developer at a venture-backed AI analytics startup, built the company website from scratch and a multi-client dashboard platform with per-brand dashboards for prospective clients."
