@@ -147,7 +147,7 @@
       "bullets": [
         "Varje spelare buzzar in från sin egen mobil. Firebase synkar spelets state och hanterar race conditions vid buzz-in, och Gemini genererar ett helt spel med fem kategorier i ett anrop."
       ],
-      "tech": "Next.js · TypeScript · Firebase · Gemini API · Framer Motion"
+      "tech": "Next.js · TypeScript · Firebase · Gemini API"
     },
     {
       "name": "Death Calendar",

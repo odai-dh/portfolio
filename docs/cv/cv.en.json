@@ -145,7 +145,7 @@
       "bullets": [
         "Every player buzzes in from their own phone. Firebase keeps game state in sync and handles buzz-in race conditions, and Gemini generates a full five-category game in one call."
       ],
-      "tech": "Next.js · TypeScript · Firebase · Gemini API · Framer Motion"
+      "tech": "Next.js · TypeScript · Firebase · Gemini API"
     },
     {
       "name": "Death Calendar",
